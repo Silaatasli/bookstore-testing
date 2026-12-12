@@ -1,0 +1,519 @@
+===== before / run 1 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1013d35f0>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+========================= 2 failed, 1 passed in 0.02s ==========================
+
+===== before / run 2 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x101a42570>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+========================= 2 failed, 1 passed in 0.02s ==========================
+
+===== before / run 3 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1060b6060>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+========================= 2 failed, 1 passed in 0.02s ==========================
+
+===== before / run 4 / order: test_cancel_restores_stock, test_ship_order, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x103cbb830>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+========================= 2 failed, 1 passed in 0.02s ==========================
+
+===== before / run 5 / order: test_place_order_reduces_stock, test_ship_order, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_ship_order PASSED        [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== before / run 6 / order: test_ship_order, test_place_order_reduces_stock, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x102f6a240>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+========================= 1 failed, 2 passed in 0.02s ==========================
+
+===== before / run 7 / order: test_cancel_restores_stock, test_place_order_reduces_stock, test_ship_order =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_ship_order PASSED        [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+========================= 1 failed, 2 passed in 0.02s ==========================
+
+===== before / run 8 / order: test_cancel_restores_stock, test_ship_order, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock FAILED [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_cancel_restores_stock __________________________
+
+    def test_cancel_restores_stock():
+        """REQ-L3: cancelling restores the reserved stock.
+    
+        Hidden dependency: expects stock 3, the value left by
+        test_place_order_reduces_stock.
+        """
+        shop.place('O2', 'A', 1, 100)
+        shop.cancel('O2')
+>       assert shop.stock['A'] == 3
+E       assert 5 == 3
+
+demo/flaky/demo_order_dependent_before.py:41: AssertionError
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x105d65ca0>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+========================= 2 failed, 1 passed in 0.02s ==========================
+
+===== before / run 9 / order: test_place_order_reduces_stock, test_cancel_restores_stock, test_ship_order =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_ship_order PASSED        [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== before / run 10 / order: test_ship_order, test_place_order_reduces_stock, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_before.py::test_ship_order FAILED        [ 33%]
+demo/flaky/demo_order_dependent_before.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_before.py::test_cancel_restores_stock PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_ship_order ________________________________
+
+    def test_ship_order():
+        """REQ-L2: a placed order can be shipped.
+    
+        Hidden dependency: uses order O1, which only exists if
+        test_place_order_reduces_stock ran first.
+        """
+>       shop.ship('O1')
+
+demo/flaky/demo_order_dependent_before.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x10444e000>, order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore/orders.py:23: KeyError
+=========================== short test summary info ============================
+FAILED demo/flaky/demo_order_dependent_before.py::test_ship_order - KeyError:...
+========================= 1 failed, 2 passed in 0.02s ==========================
+
+===== after / run 1 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 2 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 3 / order: test_ship_order, test_cancel_restores_stock, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 4 / order: test_cancel_restores_stock, test_ship_order, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 5 / order: test_place_order_reduces_stock, test_ship_order, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 6 / order: test_ship_order, test_place_order_reduces_stock, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 7 / order: test_cancel_restores_stock, test_place_order_reduces_stock, test_ship_order =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 8 / order: test_cancel_restores_stock, test_ship_order, test_place_order_reduces_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 9 / order: test_place_order_reduces_stock, test_cancel_restores_stock, test_ship_order =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [100%]
+
+============================== 3 passed in 0.01s ===============================
+
+===== after / run 10 / order: test_ship_order, test_place_order_reduces_stock, test_cancel_restores_stock =====
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- /Users/yyonc/Desktop/bookstore_project/.venv/bin/python
+rootdir: /Users/yyonc/Desktop/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+demo/flaky/demo_order_dependent_after.py::test_ship_order PASSED         [ 33%]
+demo/flaky/demo_order_dependent_after.py::test_place_order_reduces_stock PASSED [ 66%]
+demo/flaky/demo_order_dependent_after.py::test_cancel_restores_stock PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
