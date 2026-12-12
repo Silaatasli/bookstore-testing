@@ -1,0 +1,574 @@
+===== ORIGINAL (no mutant) / starter suite =====
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== ORIGINAL (no mutant) / expanded suite =====
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 0.04s
+
+===== M-O1 / starter suite =====
+bookstore/orders.py:14: 'if quantity > self.stock[sku]:' -> 'if quantity >= self.stock[sku]:'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O1 / expanded suite =====
+bookstore/orders.py:14: 'if quantity > self.stock[sku]:' -> 'if quantity >= self.stock[sku]:'
+..FF.................................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_req_o5_o7_valid_quantity_boundaries[5-0] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x10129e150>, quantity = 5
+stock_after = 0
+
+    @pytest.mark.parametrize('quantity, stock_after', [
+        (1, 4),   # lower boundary of valid quantity
+        (4, 1),   # stock - 1
+        (5, 0),   # whole stock (REQ-O5 allows ordering all of it)
+    ])
+    def test_req_o5_o7_valid_quantity_boundaries(shop, quantity, stock_after):
+        """REQ-O3, REQ-O5, REQ-O7: valid quantities are accepted and reduce stock."""
+>       shop.place('O1', 'A', quantity, 100)
+
+tests/test_orders.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x10129e150>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+_________________ test_req_o5_single_item_stock_can_be_ordered _________________
+
+    def test_req_o5_single_item_stock_can_be_ordered():
+        """REQ-O5, REQ-O7: stock of 1, quantity 1 is accepted and stock becomes 0."""
+        store = Bookstore({'A': 1})
+>       store.place('O1', 'A', 1, 100)
+
+tests/test_orders.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1012be4e0>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o5_o7_valid_quantity_boundaries[5-0] - ...
+FAILED tests/test_orders.py::test_req_o5_single_item_stock_can_be_ordered - V...
+2 failed, 85 passed in 0.06s
+
+===== M-O2 / starter suite =====
+bookstore/orders.py:12: 'quantity <= 0' -> 'quantity < 0'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O2 / expanded suite =====
+bookstore/orders.py:12: 'quantity <= 0' -> 'quantity < 0'
+..............F......................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_req_o3_non_positive_quantity_rejected[0] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x103cac770>, quantity = 0
+
+    @pytest.mark.parametrize('quantity', [-1, 0])
+    def test_req_o3_non_positive_quantity_rejected(shop, quantity):
+        """REQ-O3, REQ-O6: quantity must be positive."""
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:115: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o3_non_positive_quantity_rejected[0] - ...
+1 failed, 86 passed in 0.06s
+
+===== M-O3 / starter suite =====
+bookstore/orders.py:12: 'unit_price <= 0' -> 'unit_price < 0'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O3 / expanded suite =====
+bookstore/orders.py:12: 'unit_price <= 0' -> 'unit_price < 0'
+................F....................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_______________ test_req_o4_non_positive_unit_price_rejected[0] ________________
+
+shop = <bookstore.orders.Bookstore object at 0x105d6ca40>, unit_price = 0
+
+    @pytest.mark.parametrize('unit_price', [-1, 0])
+    def test_req_o4_non_positive_unit_price_rejected(shop, unit_price):
+        """REQ-O4, REQ-O6: unit price must be positive."""
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:124: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o4_non_positive_unit_price_rejected[0]
+1 failed, 86 passed in 0.06s
+
+===== M-O4 / starter suite =====
+bookstore/orders.py:24: "if order['status'] != 'PLACED':\n            raise ValueError('invalid transition')\n        order['status'] = 'SHIPPED'" -> "if order['status'] == 'PLACED':\n            raise ValueError('invalid transition')\n        order['status'] = 'SHIPPED'"
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O4 / expanded suite =====
+bookstore/orders.py:24: "if order['status'] != 'PLACED':\n            raise ValueError('invalid transition')\n        order['status'] = 'SHIPPED'" -> "if order['status'] == 'PLACED':\n            raise ValueError('invalid transition')\n        order['status'] = 'SHIPPED'"
+..........F........F.FFF................................................ [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_______________ test_req_o1_duplicate_order_id_rejected[SHIPPED] _______________
+
+shop = <bookstore.orders.Bookstore object at 0x1016ed040>
+existing_state = 'SHIPPED'
+
+    @pytest.mark.parametrize('existing_state', ['PLACED', 'SHIPPED', 'CANCELLED'])
+    def test_req_o1_duplicate_order_id_rejected(shop, existing_state):
+        """REQ-O1, REQ-O6: an order ID that was already used is rejected (T10)."""
+        shop.place('O1', 'A', 1, 100)
+        if existing_state == 'SHIPPED':
+>           shop.ship('O1')
+
+tests/test_orders.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1016ed040>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+_______________________ test_req_l1_l2_ship_placed_order _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x1016ef920>
+
+    def test_req_l1_l2_ship_placed_order(shop):
+        """REQ-L1, REQ-L2: PLACED -> SHIPPED (T2), stock does not change."""
+        shop.place('O1', 'A', 2, 100)
+>       shop.ship('O1')
+
+tests/test_orders.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1016ef920>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+_______________ test_req_l1_l4_invalid_transitions[T4-ship-ship] _______________
+
+shop = <bookstore.orders.Bookstore object at 0x1016efd40>, transition_id = 'T4'
+first = 'ship', second = 'ship'
+
+    @pytest.mark.parametrize('transition_id, first, second', [
+        ('T4', 'ship', 'ship'),
+        ('T5', 'ship', 'cancel'),
+        ('T6', 'cancel', 'ship'),
+        ('T7', 'cancel', 'cancel'),
+    ])
+    def test_req_l1_l4_invalid_transitions(shop, transition_id, first, second):
+        """REQ-L1, REQ-L3, REQ-L4: SHIPPED and CANCELLED are final states."""
+        shop.place('O1', 'A', 2, 100)
+>       getattr(shop, first)('O1')
+
+tests/test_orders.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1016efd40>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+______________ test_req_l1_l4_invalid_transitions[T5-ship-cancel] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x1016ef170>, transition_id = 'T5'
+first = 'ship', second = 'cancel'
+
+    @pytest.mark.parametrize('transition_id, first, second', [
+        ('T4', 'ship', 'ship'),
+        ('T5', 'ship', 'cancel'),
+        ('T6', 'cancel', 'ship'),
+        ('T7', 'cancel', 'cancel'),
+    ])
+    def test_req_l1_l4_invalid_transitions(shop, transition_id, first, second):
+        """REQ-L1, REQ-L3, REQ-L4: SHIPPED and CANCELLED are final states."""
+        shop.place('O1', 'A', 2, 100)
+>       getattr(shop, first)('O1')
+
+tests/test_orders.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1016ef170>, order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore/orders.py:25: ValueError
+______________ test_req_l1_l4_invalid_transitions[T6-cancel-ship] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x1016edd00>, transition_id = 'T6'
+first = 'cancel', second = 'ship'
+
+    @pytest.mark.parametrize('transition_id, first, second', [
+        ('T4', 'ship', 'ship'),
+        ('T5', 'ship', 'cancel'),
+        ('T6', 'cancel', 'ship'),
+        ('T7', 'cancel', 'cancel'),
+    ])
+    def test_req_l1_l4_invalid_transitions(shop, transition_id, first, second):
+        """REQ-L1, REQ-L3, REQ-L4: SHIPPED and CANCELLED are final states."""
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:181: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o1_duplicate_order_id_rejected[SHIPPED]
+FAILED tests/test_orders.py::test_req_l1_l2_ship_placed_order - ValueError: i...
+FAILED tests/test_orders.py::test_req_l1_l4_invalid_transitions[T4-ship-ship]
+FAILED tests/test_orders.py::test_req_l1_l4_invalid_transitions[T5-ship-cancel]
+FAILED tests/test_orders.py::test_req_l1_l4_invalid_transitions[T6-cancel-ship]
+5 failed, 82 passed in 0.07s
+
+===== M-O5 / starter suite =====
+bookstore/orders.py:12: 'if sku not in self.stock or quantity' -> 'if sku not in self.stock and quantity'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O5 / expanded suite =====
+bookstore/orders.py:12: 'if sku not in self.stock or quantity' -> 'if sku not in self.stock and quantity'
+............F.F......................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_______________________ test_req_o2_unknown_sku_rejected _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x1038f87d0>
+
+    def test_req_o2_unknown_sku_rejected(shop):
+        """REQ-O2, REQ-O6: a SKU that is not in stock is rejected."""
+        before = snapshot(shop)
+        with pytest.raises(ValueError):
+>           shop.place('O1', 'Z', 1, 100)
+
+tests/test_orders.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1038f87d0>, order_id = 'O1'
+sku = 'Z', quantity = 1, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock and quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+>       if quantity > self.stock[sku]:
+                      ^^^^^^^^^^^^^^^
+E       KeyError: 'Z'
+
+bookstore/orders.py:14: KeyError
+________________ test_req_o3_non_positive_quantity_rejected[0] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x1038faab0>, quantity = 0
+
+    @pytest.mark.parametrize('quantity', [-1, 0])
+    def test_req_o3_non_positive_quantity_rejected(shop, quantity):
+        """REQ-O3, REQ-O6: quantity must be positive."""
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:115: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o2_unknown_sku_rejected - KeyError: 'Z'
+FAILED tests/test_orders.py::test_req_o3_non_positive_quantity_rejected[0] - ...
+2 failed, 85 passed in 0.06s
+
+===== M-O6 / starter suite =====
+bookstore/orders.py:8: 'premium=False,' -> 'premium=True,'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O6 / expanded suite =====
+bookstore/orders.py:8: 'premium=False,' -> 'premium=True,'
+......F................................................................. [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_________ test_req_o8_total_is_stored_and_returned[2-2000-flags0-5000] _________
+
+quantity = 2, unit_price = 2000, flags = {}, expected_total = 5000
+
+    @pytest.mark.parametrize('quantity, unit_price, flags, expected_total', [
+        # 4000 subtotal, 0% discount (REQ-P3), 1000 shipping (REQ-P6)
+        (2, 2000, {}, 5000),
+        # 20000 subtotal, premium 15% = 3000 (REQ-P2), free shipping (REQ-P5)
+        (4, 5000, {'premium': True}, 17000),
+    ])
+    def test_req_o8_total_is_stored_and_returned(quantity, unit_price, flags,
+                                                 expected_total):
+        """REQ-O8: the calculated total is returned and stored with the order."""
+        store = Bookstore({'A': 10})
+        total = store.place('O1', 'A', quantity, unit_price, **flags)
+>       assert total == expected_total
+E       assert 4100 == 5000
+
+tests/test_orders.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o8_total_is_stored_and_returned[2-2000-flags0-5000]
+1 failed, 86 passed in 0.06s
+
+===== M-O7 / starter suite =====
+bookstore/orders.py:16: 'quantity * unit_price' -> 'quantity + unit_price'
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O7 / expanded suite =====
+bookstore/orders.py:16: 'quantity * unit_price' -> 'quantity + unit_price'
+......FF................................................................ [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+_________ test_req_o8_total_is_stored_and_returned[2-2000-flags0-5000] _________
+
+quantity = 2, unit_price = 2000, flags = {}, expected_total = 5000
+
+    @pytest.mark.parametrize('quantity, unit_price, flags, expected_total', [
+        # 4000 subtotal, 0% discount (REQ-P3), 1000 shipping (REQ-P6)
+        (2, 2000, {}, 5000),
+        # 20000 subtotal, premium 15% = 3000 (REQ-P2), free shipping (REQ-P5)
+        (4, 5000, {'premium': True}, 17000),
+    ])
+    def test_req_o8_total_is_stored_and_returned(quantity, unit_price, flags,
+                                                 expected_total):
+        """REQ-O8: the calculated total is returned and stored with the order."""
+        store = Bookstore({'A': 10})
+        total = store.place('O1', 'A', quantity, unit_price, **flags)
+>       assert total == expected_total
+E       assert 3002 == 5000
+
+tests/test_orders.py:75: AssertionError
+________ test_req_o8_total_is_stored_and_returned[4-5000-flags1-17000] _________
+
+quantity = 4, unit_price = 5000, flags = {'premium': True}
+expected_total = 17000
+
+    @pytest.mark.parametrize('quantity, unit_price, flags, expected_total', [
+        # 4000 subtotal, 0% discount (REQ-P3), 1000 shipping (REQ-P6)
+        (2, 2000, {}, 5000),
+        # 20000 subtotal, premium 15% = 3000 (REQ-P2), free shipping (REQ-P5)
+        (4, 5000, {'premium': True}, 17000),
+    ])
+    def test_req_o8_total_is_stored_and_returned(quantity, unit_price, flags,
+                                                 expected_total):
+        """REQ-O8: the calculated total is returned and stored with the order."""
+        store = Bookstore({'A': 10})
+        total = store.place('O1', 'A', quantity, unit_price, **flags)
+>       assert total == expected_total
+E       assert 5004 == 17000
+
+tests/test_orders.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o8_total_is_stored_and_returned[2-2000-flags0-5000]
+FAILED tests/test_orders.py::test_req_o8_total_is_stored_and_returned[4-5000-flags1-17000]
+2 failed, 85 passed in 0.06s
+
+===== M-O8 / starter suite =====
+bookstore/orders.py:17: 'self.stock[sku] -= quantity' -> 'self.stock[sku] += quantity'
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+        shop.place('O1', 'A', 2, 2000)
+>       assert shop.stock['A'] == 3
+E       assert 7 == 3
+
+tests/test_starter.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+1 failed, 1 passed in 0.02s
+
+===== M-O8 / expanded suite =====
+bookstore/orders.py:17: 'self.stock[sku] -= quantity' -> 'self.stock[sku] += quantity'
+FFFF...............FF................................................... [ 82%]
+..............F                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_req_o5_o7_valid_quantity_boundaries[1-4] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x103c9a690>, quantity = 1
+stock_after = 4
+
+    @pytest.mark.parametrize('quantity, stock_after', [
+        (1, 4),   # lower boundary of valid quantity
+        (4, 1),   # stock - 1
+        (5, 0),   # whole stock (REQ-O5 allows ordering all of it)
+    ])
+    def test_req_o5_o7_valid_quantity_boundaries(shop, quantity, stock_after):
+        """REQ-O3, REQ-O5, REQ-O7: valid quantities are accepted and reduce stock."""
+        shop.place('O1', 'A', quantity, 100)
+>       assert shop.stock['A'] == stock_after
+E       assert 6 == 4
+
+tests/test_orders.py:41: AssertionError
+________________ test_req_o5_o7_valid_quantity_boundaries[4-1] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x103cba150>, quantity = 4
+stock_after = 1
+
+    @pytest.mark.parametrize('quantity, stock_after', [
+        (1, 4),   # lower boundary of valid quantity
+        (4, 1),   # stock - 1
+        (5, 0),   # whole stock (REQ-O5 allows ordering all of it)
+    ])
+    def test_req_o5_o7_valid_quantity_boundaries(shop, quantity, stock_after):
+        """REQ-O3, REQ-O5, REQ-O7: valid quantities are accepted and reduce stock."""
+        shop.place('O1', 'A', quantity, 100)
+>       assert shop.stock['A'] == stock_after
+E       assert 9 == 1
+
+tests/test_orders.py:41: AssertionError
+________________ test_req_o5_o7_valid_quantity_boundaries[5-0] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x103cbb110>, quantity = 5
+stock_after = 0
+
+    @pytest.mark.parametrize('quantity, stock_after', [
+        (1, 4),   # lower boundary of valid quantity
+        (4, 1),   # stock - 1
+        (5, 0),   # whole stock (REQ-O5 allows ordering all of it)
+    ])
+    def test_req_o5_o7_valid_quantity_boundaries(shop, quantity, stock_after):
+        """REQ-O3, REQ-O5, REQ-O7: valid quantities are accepted and reduce stock."""
+        shop.place('O1', 'A', quantity, 100)
+>       assert shop.stock['A'] == stock_after
+E       assert 10 == 0
+
+tests/test_orders.py:41: AssertionError
+_________________ test_req_o5_single_item_stock_can_be_ordered _________________
+
+    def test_req_o5_single_item_stock_can_be_ordered():
+        """REQ-O5, REQ-O7: stock of 1, quantity 1 is accepted and stock becomes 0."""
+        store = Bookstore({'A': 1})
+        store.place('O1', 'A', 1, 100)
+>       assert store.stock['A'] == 0
+E       assert 2 == 0
+
+tests/test_orders.py:49: AssertionError
+_______________________ test_req_l1_l2_ship_placed_order _______________________
+
+shop = <bookstore.orders.Bookstore object at 0x103cb9880>
+
+    def test_req_l1_l2_ship_placed_order(shop):
+        """REQ-L1, REQ-L2: PLACED -> SHIPPED (T2), stock does not change."""
+        shop.place('O1', 'A', 2, 100)
+        shop.ship('O1')
+        assert shop.orders['O1']['status'] == 'SHIPPED'
+>       assert shop.stock['A'] == 3
+E       assert 7 == 3
+
+tests/test_orders.py:155: AssertionError
+______________________ test_req_l1_l3_cancel_placed_order ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x103cbb980>
+
+    def test_req_l1_l3_cancel_placed_order(shop):
+        """REQ-L1, REQ-L3: PLACED -> CANCELLED (T3), reserved stock comes back."""
+        shop.place('O1', 'A', 2, 100)
+        shop.cancel('O1')
+        assert shop.orders['O1']['status'] == 'CANCELLED'
+>       assert shop.stock['A'] == 5
+E       assert 9 == 5
+
+tests/test_orders.py:163: AssertionError
+___________________________ test_order_reduces_stock ___________________________
+
+    def test_order_reduces_stock():
+        shop = Bookstore({'A': 5})
+        shop.place('O1', 'A', 2, 2000)
+>       assert shop.stock['A'] == 3
+E       assert 7 == 3
+
+tests/test_starter.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o5_o7_valid_quantity_boundaries[1-4] - ...
+FAILED tests/test_orders.py::test_req_o5_o7_valid_quantity_boundaries[4-1] - ...
+FAILED tests/test_orders.py::test_req_o5_o7_valid_quantity_boundaries[5-0] - ...
+FAILED tests/test_orders.py::test_req_o5_single_item_stock_can_be_ordered - a...
+FAILED tests/test_orders.py::test_req_l1_l2_ship_placed_order - assert 7 == 3
+FAILED tests/test_orders.py::test_req_l1_l3_cancel_placed_order - assert 9 == 5
+FAILED tests/test_starter.py::test_order_reduces_stock - assert 7 == 3
+7 failed, 80 passed in 0.07s
+
+===== M-O9 / starter suite =====
+bookstore/orders.py:33: "order['status'] = 'CANCELLED'" -> "order['status'] = 'SHIPPED'"
+..                                                                       [100%]
+2 passed in 0.01s
+
+===== M-O9 / expanded suite =====
+bookstore/orders.py:33: "order['status'] = 'CANCELLED'" -> "order['status'] = 'SHIPPED'"
+....................F................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+______________________ test_req_l1_l3_cancel_placed_order ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x103e9d0d0>
+
+    def test_req_l1_l3_cancel_placed_order(shop):
+        """REQ-L1, REQ-L3: PLACED -> CANCELLED (T3), reserved stock comes back."""
+        shop.place('O1', 'A', 2, 100)
+        shop.cancel('O1')
+>       assert shop.orders['O1']['status'] == 'CANCELLED'
+E       AssertionError: assert 'SHIPPED' == 'CANCELLED'
+E         
+E         - CANCELLED
+E         + SHIPPED
+
+tests/test_orders.py:162: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_l1_l3_cancel_placed_order - AssertionEr...
+1 failed, 86 passed in 0.06s
