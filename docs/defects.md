@@ -31,3 +31,25 @@ Each defect is fixed in its own commit.
 - Cause: `cancel` only rejects orders that are already CANCELLED instead of accepting only PLACED orders.
 - Correction: raise `ValueError` unless the status is `PLACED`.
 - Severity: high. Shipped goods are counted as back in stock, so stock becomes wrong.
+
+## DEF-P1: Premium 15% discount is not applied at exactly 10,000 cents
+
+- **Requirement:** REQ-P2. Premium customers receive 15% discount for subtotals of *at least* 10,000 cents,
+  otherwise 10%.
+- **Location:** `bookstore/pricing.py`, `discount_rate`, line 4.
+- **Reproducing tests (all failed on the original code):**
+  - `tests/test_pricing.py::test_discount_rate_decision_table[R1-REQ-P2-P4]`
+  - `tests/test_pricing.py::test_discount_rate_decision_table[R2-REQ-P2]`
+  - `tests/test_pricing.py::test_premium_discount_rate_boundaries[BVA-10000-REQ-P2]`
+  - `tests/test_pricing.py::test_order_total[T6-REQ-P2-P7]`
+- **Input:** `discount_rate(10000, True, False)`; `order_total(10000, True, False, False)`.
+- **Expected:** rate 15; total 10,000 - 1,500 + 500 = 9,000.
+- **Actual:** rate 10; total 10,000 - 1,000 + 500 = 9,500 (the customer is overcharged by 500 cents).
+- **Cause:** the threshold uses a strict comparison, `subtotal > 10000`, so the boundary value 10,000 falls into the
+  10% partition. Values above the boundary (10,001) were already correct, so only a boundary-value test detects it.
+- **Correction:** change the comparison to `subtotal >= 10000`. No other line changes.
+- **Fixed in:** commit `fdcdedb` ("Fix DEF-P1: apply premium 15% discount at exactly 10000 cents").
+- **Verification:** after the fix the four tests above pass. In that run (before the orders fixes were merged) the
+  full suite gave 84 passed, 3 failed; the three remaining failures were the orders defects DEF-O1 and DEF-O2, not
+  affected by this change. Raw output:
+  `evidence/phase-b/after-DEF-P1-pytest.txt`.
