@@ -1,0 +1,156 @@
+..FF..................F....FF.........F................................. [ 82%]
+........F......                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_req_o5_o7_valid_quantity_boundaries[5-0] _________________
+
+shop = <bookstore.orders.Bookstore object at 0x1046cbd70>, quantity = 5
+stock_after = 0
+
+    @pytest.mark.parametrize('quantity, stock_after', [
+        (1, 4),   # lower boundary of valid quantity
+        (4, 1),   # stock - 1
+        (5, 0),   # whole stock (REQ-O5 allows ordering all of it)
+    ])
+    def test_req_o5_o7_valid_quantity_boundaries(shop, quantity, stock_after):
+        """REQ-O3, REQ-O5, REQ-O7: valid quantities are accepted and reduce stock."""
+>       shop.place('O1', 'A', quantity, 100)
+
+tests/test_orders.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1046cbd70>, order_id = 'O1'
+sku = 'A', quantity = 5, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+_________________ test_req_o5_single_item_stock_can_be_ordered _________________
+
+    def test_req_o5_single_item_stock_can_be_ordered():
+        """REQ-O5, REQ-O7: stock of 1, quantity 1 is accepted and stock becomes 0."""
+        store = Bookstore({'A': 1})
+>       store.place('O1', 'A', 1, 100)
+
+tests/test_orders.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1047515b0>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 100, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore/orders.py:15: ValueError
+______________ test_req_l1_l4_invalid_transitions[T5-ship-cancel] ______________
+
+shop = <bookstore.orders.Bookstore object at 0x104750b90>, transition_id = 'T5'
+first = 'ship', second = 'cancel'
+
+    @pytest.mark.parametrize('transition_id, first, second', [
+        ('T4', 'ship', 'ship'),
+        ('T5', 'ship', 'cancel'),
+        ('T6', 'cancel', 'ship'),
+        ('T7', 'cancel', 'cancel'),
+    ])
+    def test_req_l1_l4_invalid_transitions(shop, transition_id, first, second):
+        """REQ-L1, REQ-L3, REQ-L4: SHIPPED and CANCELLED are final states."""
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:181: Failed
+_______________ test_discount_rate_decision_table[R1-REQ-P2-P4] ________________
+
+subtotal = 10000, premium = True, coupon = True, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", DISCOUNT_TABLE)
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, True)
+
+tests/test_pricing.py:29: AssertionError
+_________________ test_discount_rate_decision_table[R2-REQ-P2] _________________
+
+subtotal = 10000, premium = True, coupon = False, expected = 15
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, expected", DISCOUNT_TABLE)
+    def test_discount_rate_decision_table(subtotal, premium, coupon, expected):
+>       assert discount_rate(subtotal, premium, coupon) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:29: AssertionError
+___________ test_premium_discount_rate_boundaries[BVA-10000-REQ-P2] ____________
+
+subtotal = 10000, expected = 15
+
+    @pytest.mark.parametrize(
+        "subtotal, expected",
+        [
+            pytest.param(0, 10, id="BVA-0-REQ-P1-P2"),
+            pytest.param(1, 10, id="BVA-1-REQ-P2"),
+            pytest.param(9999, 10, id="BVA-9999-REQ-P2"),
+            pytest.param(10000, 15, id="BVA-10000-REQ-P2"),
+            pytest.param(10001, 15, id="BVA-10001-REQ-P2"),
+            pytest.param(15000, 15, id="BVA-15000-REQ-P2"),
+        ],
+    )
+    def test_premium_discount_rate_boundaries(subtotal, expected):
+>       assert discount_rate(subtotal, True, False) == expected
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+
+tests/test_pricing.py:47: AssertionError
+________________________ test_order_total[T6-REQ-P2-P7] ________________________
+
+subtotal = 10000, premium = True, coupon = False, express = False
+expected = 9000
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", TOTAL_CASES)
+    def test_order_total(subtotal, premium, coupon, express, expected):
+>       assert order_total(subtotal, premium, coupon, express) == expected
+E       assert 9500 == 9000
+E        +  where 9500 = order_total(10000, True, False, False)
+
+tests/test_pricing.py:146: AssertionError
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.10-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage JSON written to file evidence/phase-a/coverage-vs-original.json
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_req_o5_o7_valid_quantity_boundaries[5-0] - ...
+FAILED tests/test_orders.py::test_req_o5_single_item_stock_can_be_ordered - V...
+FAILED tests/test_orders.py::test_req_l1_l4_invalid_transitions[T5-ship-cancel]
+FAILED tests/test_pricing.py::test_discount_rate_decision_table[R1-REQ-P2-P4]
+FAILED tests/test_pricing.py::test_discount_rate_decision_table[R2-REQ-P2] - ...
+FAILED tests/test_pricing.py::test_premium_discount_rate_boundaries[BVA-10000-REQ-P2]
+FAILED tests/test_pricing.py::test_order_total[T6-REQ-P2-P7] - assert 9500 ==...
+7 failed, 80 passed in 0.17s
