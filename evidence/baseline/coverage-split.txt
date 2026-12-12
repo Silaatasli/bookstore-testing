@@ -1,0 +1,4 @@
+bookstore\__init__.py statement 0 / 0 branch 0 / 0
+bookstore\orders.py statement 15 / 27 branch 3 / 10
+bookstore\pricing.py statement 15 / 23 branch 8 / 16
+TOTAL statement 30 / 50 branch 11 / 26
