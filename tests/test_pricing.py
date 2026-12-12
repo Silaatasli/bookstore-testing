@@ -144,3 +144,14 @@ TOTAL_CASES = [
 @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", TOTAL_CASES)
 def test_order_total(subtotal, premium, coupon, express, expected):
     assert order_total(subtotal, premium, coupon, express) == expected
+
+
+# ---------------------------------------------------------------------------
+# Monetary values are integer cents (brief, Section 4; REQ-P7, REQ-P8).
+# Added in mutation round 2: mutant M-P12 (`// 100` -> `// 100.0`) returned
+# 9001.0 instead of 9001 and survived, because 9001.0 == 9001 in Python.
+# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("subtotal, premium, coupon, express, expected", TOTAL_CASES)
+def test_order_total_is_integer_cents_REQ_P7_P8(subtotal, premium, coupon, express, expected):
+    # The value itself is checked by test_order_total; this test checks the type only.
+    assert type(order_total(subtotal, premium, coupon, express)) is int

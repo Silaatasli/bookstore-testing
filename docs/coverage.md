@@ -18,10 +18,13 @@ python -m pytest --cov=bookstore --cov-branch --cov-report=term-missing --cov-re
 | 2 | original | expanded | 80 passed, 7 failed | 50/50 = 100% | 26/26 = 100% | 100% | `evidence/phase-a/` |
 | 3 | fixed | starter | 2 passed | 30/50 = 60.0% | 11/26 = 42.3% | 54% | `evidence/coverage/starter-suite-after-fixes-xml.txt`, `coverage-starter-suite-after-fixes.xml` |
 | 4 | fixed | expanded | 87 passed | 50/50 = 100% | 26/26 = 100% | 100% | `evidence/coverage/full-suite-after-fixes-xml.txt`, `coverage-full-suite-after-fixes.xml` |
+| 5 | fixed | final (after mutation round 2) | 97 passed | 50/50 = 100% | 26/26 = 100% | 100% | `evidence/coverage/final-suite-after-round2-xml.txt`, `coverage-final-suite-after-round2.xml` |
 
 "Fixed" means the code after DEF-O1, DEF-O2 and DEF-P1 (see `docs/defects.md`). Rows 3 and 4 run on the same code, so
 the increase from 60.0% / 42.3% to 100% / 100% comes only from the extended suite. The defect fixes changed only
-comparison operators and did not change the number of statements or branches (rows 1 and 3 are identical).
+comparison operators and did not change the number of statements or branches (rows 1 and 3 are identical). Row 5 is
+the final suite after the test added in mutation round 2 (`docs/mutation.md`); it adds an assertion but executes no new
+code, so coverage is unchanged.
 
 ### Why the combined column is neither metric
 

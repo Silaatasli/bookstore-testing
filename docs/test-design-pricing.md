@@ -175,3 +175,10 @@ Expected totals are calculated by hand from the requirements: total = subtotal -
 
 In T9 and T10 the discounted amount is below 15,000, but shipping stays free because eligibility uses the original
 subtotal (REQ-P9).
+
+## Added after mutation round 2: integer cents
+
+The brief states that monetary values are integer cents. Mutant M-P12 (`// 100` -> `// 100.0`, see
+`docs/mutation.md`) made `order_total` return a float such as `9001.0`, and no test failed because `9001.0 == 9001` in
+Python. The test `test_order_total_is_integer_cents_REQ_P7_P8` reuses cases T1-T10 and asserts that the total is an
+`int`. It maps to REQ-P7 (the total) and REQ-P8 (whole cents).

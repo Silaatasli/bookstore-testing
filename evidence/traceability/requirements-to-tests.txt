@@ -1,8 +1,8 @@
-Collected tests: 87
+Collected tests: 97
 Tests without a requirement: 0
 Requirements without a test: 0 []
 
-REQ-P1: 23 test cases
+REQ-P1: 25 test cases
   test_pricing.py::test_premium_discount_rate_boundaries (1)
   test_pricing.py::test_non_premium_discount_rate_independent_of_subtotal (2)
   test_pricing.py::test_standard_shipping_fee_boundaries (1)
@@ -10,32 +10,41 @@ REQ-P1: 23 test cases
   test_pricing.py::test_shipping_fee_negative_subtotal_raises_REQ_P1 (8)
   test_pricing.py::test_order_total_negative_subtotal_raises_REQ_P1 (1)
   test_pricing.py::test_order_total (2)
-REQ-P2: 12 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (2)
+REQ-P2: 14 test cases
   test_pricing.py::test_discount_rate_decision_table (4)
   test_pricing.py::test_premium_discount_rate_boundaries (6)
   test_pricing.py::test_order_total (2)
-REQ-P3: 9 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (2)
+REQ-P3: 10 test cases
   test_pricing.py::test_discount_rate_decision_table (4)
   test_pricing.py::test_non_premium_discount_rate_independent_of_subtotal (4)
   test_pricing.py::test_order_total (1)
-REQ-P4: 3 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (1)
+REQ-P4: 4 test cases
   test_pricing.py::test_discount_rate_decision_table (2)
   test_pricing.py::test_order_total (1)
-REQ-P5: 7 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (1)
+REQ-P5: 8 test cases
   test_pricing.py::test_shipping_fee_decision_table (4)
   test_pricing.py::test_standard_shipping_fee_boundaries (2)
   test_pricing.py::test_order_total (1)
-REQ-P6: 10 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (1)
+REQ-P6: 12 test cases
   test_pricing.py::test_shipping_fee_decision_table (4)
   test_pricing.py::test_standard_shipping_fee_boundaries (3)
   test_pricing.py::test_order_total (2)
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (2)
   test_starter.py::test_standard_shipping (1)
-REQ-P7: 5 test cases
+REQ-P7: 15 test cases
   test_pricing.py::test_order_total (5)
-REQ-P8: 3 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (10)
+REQ-P8: 13 test cases
   test_pricing.py::test_order_total (3)
-REQ-P9: 2 test cases
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (10)
+REQ-P9: 4 test cases
   test_pricing.py::test_order_total (2)
+  test_pricing.py::test_order_total_is_integer_cents_REQ_P7_P8 (2)
 REQ-O1: 3 test cases
   test_orders.py::test_req_o1_duplicate_order_id_rejected (3)
 REQ-O2: 1 test cases

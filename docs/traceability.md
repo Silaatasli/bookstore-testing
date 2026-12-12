@@ -7,25 +7,29 @@ Every test carries its requirement IDs in its name, its parametrize id or its do
 generated from the collected suite by `python evidence/traceability/trace_requirements.py`
 (output: `evidence/traceability/requirements-to-tests.txt`):
 
-- 87 collected tests (58 in `test_pricing.py`, 27 in `test_orders.py`, 2 in `test_starter.py`)
+- 97 collected tests (68 in `test_pricing.py`, 27 in `test_orders.py`, 2 in `test_starter.py`)
 - 0 tests without a requirement
 - 0 requirements without a test
 
-"Cases" counts parametrized test cases. A case can cover more than one requirement, so the column does not add up to 87.
+"Cases" counts parametrized test cases. A case can cover more than one requirement, so the column does not add up to 97.
 
 ## Pricing (`bookstore/pricing.py`, `tests/test_pricing.py`)
 
 | Requirement | Design source | Tests | Cases |
 |---|---|---|---|
-| REQ-P1 Negative subtotal raises `ValueError`; zero is valid | EP E1, BVA -1/0/1, rules N1 and SN1 | `test_discount_rate_negative_subtotal_raises_REQ_P1`, `test_shipping_fee_negative_subtotal_raises_REQ_P1`, `test_order_total_negative_subtotal_raises_REQ_P1`, `test_premium_discount_rate_boundaries[BVA-0]`, `test_non_premium_discount_rate_independent_of_subtotal[BVA-0-*]`, `test_standard_shipping_fee_boundaries[BVA-0]`, `test_order_total[T1, T2]` | 23 |
-| REQ-P2 Premium 15% at >= 10,000, otherwise 10% | Discount rules R1, R2, R5, R6; BVA 9,999/10,000/10,001 | `test_discount_rate_decision_table[R1, R2, R5, R6]`, `test_premium_discount_rate_boundaries`, `test_order_total[T6, T7]` | 12 |
-| REQ-P3 Non-premium 5% with coupon, otherwise 0% | Discount rules R3, R4, R7, R8 | `test_discount_rate_decision_table[R3, R4, R7, R8]`, `test_non_premium_discount_rate_independent_of_subtotal`, `test_order_total[T4]` | 9 |
-| REQ-P4 Premium and coupon do not stack | Discount rules R1, R5 (premium + coupon) | `test_discount_rate_decision_table[R1, R5]`, `test_order_total[T5]` | 3 |
-| REQ-P5 Free shipping at >= 15,000 | Shipping rules S1-S4; BVA 15,000/15,001 | `test_shipping_fee_decision_table[S1-S4]`, `test_standard_shipping_fee_boundaries[BVA-15000, BVA-15001]`, `test_order_total[T9]` | 7 |
-| REQ-P6 Below 15,000: premium 500, non-premium express 1,500, other 1,000 | Shipping rules S5-S8; BVA 0/1/14,999 | `test_shipping_fee_decision_table[S5-S8]`, `test_standard_shipping_fee_boundaries[BVA-0, BVA-1, BVA-14999]`, `test_order_total[T4, T8]`, `test_starter.py::test_standard_shipping` | 10 |
-| REQ-P7 Total = subtotal - discount + shipping | Order total cases | `test_order_total[T1, T2, T4, T6, T8]` | 5 |
-| REQ-P8 Discount rounded down | Rounding partitions | `test_order_total[T3, T5, T7]` | 3 |
-| REQ-P9 Shipping eligibility uses the original subtotal | Order total cases | `test_order_total[T9, T10]` | 2 |
+| REQ-P1 Negative subtotal raises `ValueError`; zero is valid | EP E1, BVA -1/0/1, rules N1 and SN1 | `test_discount_rate_negative_subtotal_raises_REQ_P1`, `test_shipping_fee_negative_subtotal_raises_REQ_P1`, `test_order_total_negative_subtotal_raises_REQ_P1`, `test_premium_discount_rate_boundaries[BVA-0]`, `test_non_premium_discount_rate_independent_of_subtotal[BVA-0-*]`, `test_standard_shipping_fee_boundaries[BVA-0]`, `test_order_total[T1, T2]` | 25 |
+| REQ-P2 Premium 15% at >= 10,000, otherwise 10% | Discount rules R1, R2, R5, R6; BVA 9,999/10,000/10,001 | `test_discount_rate_decision_table[R1, R2, R5, R6]`, `test_premium_discount_rate_boundaries`, `test_order_total[T6, T7]` | 14 |
+| REQ-P3 Non-premium 5% with coupon, otherwise 0% | Discount rules R3, R4, R7, R8 | `test_discount_rate_decision_table[R3, R4, R7, R8]`, `test_non_premium_discount_rate_independent_of_subtotal`, `test_order_total[T4]` | 10 |
+| REQ-P4 Premium and coupon do not stack | Discount rules R1, R5 (premium + coupon) | `test_discount_rate_decision_table[R1, R5]`, `test_order_total[T5]` | 4 |
+| REQ-P5 Free shipping at >= 15,000 | Shipping rules S1-S4; BVA 15,000/15,001 | `test_shipping_fee_decision_table[S1-S4]`, `test_standard_shipping_fee_boundaries[BVA-15000, BVA-15001]`, `test_order_total[T9]` | 8 |
+| REQ-P6 Below 15,000: premium 500, non-premium express 1,500, other 1,000 | Shipping rules S5-S8; BVA 0/1/14,999 | `test_shipping_fee_decision_table[S5-S8]`, `test_standard_shipping_fee_boundaries[BVA-0, BVA-1, BVA-14999]`, `test_order_total[T4, T8]`, `test_starter.py::test_standard_shipping` | 12 |
+| REQ-P7 Total = subtotal - discount + shipping | Order total cases; integer cents | `test_order_total[T1, T2, T4, T6, T8]`, `test_order_total_is_integer_cents_REQ_P7_P8[T1-T10]` | 15 |
+| REQ-P8 Discount rounded down | Rounding partitions; integer cents | `test_order_total[T3, T5, T7]`, `test_order_total_is_integer_cents_REQ_P7_P8[T1-T10]` | 13 |
+| REQ-P9 Shipping eligibility uses the original subtotal | Order total cases | `test_order_total[T9, T10]` | 4 |
+
+`test_order_total_is_integer_cents_REQ_P7_P8` was added in mutation round 2 (see `docs/mutation.md`). It reuses the
+order total cases T1-T10, so each of its cases also counts for the requirements of that case (for example T9 for
+REQ-P5 and REQ-P9); the case counts above include them.
 
 ## Orders: new order (`bookstore/orders.py`, `tests/test_orders.py`)
 
