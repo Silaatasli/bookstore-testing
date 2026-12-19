@@ -32,6 +32,19 @@ Evidence: `evidence/ci/run1-success-48975420161.{json,log}`, `evidence/ci/run2-f
 Each `.json` file is the run metadata from `gh run view --json`; each `.log` file is the full job log from
 `gh run view --log`.
 
+Screenshots of the GitHub Actions pages (`evidence/ci/screenshots/`):
+
+| File | Shows |
+|---|---|
+| `run1-success.png` | run 1 summary: commit `2b5dea7` on `main`, status Success, `coverage` artifact |
+| `run2-failure-summary.png` | run 2 summary: commit `9e3aae7` on `ci-fault-demo`, status Failure, error annotation "Process completed with exit code 1", `coverage` artifact still uploaded |
+| `run2-failure-log.png` | run 2 test step log: the four `FAILED` lines and `4 failed, 93 passed` |
+| `run3-restored.png` | run 3 summary: commit `dbe92e2` on `ci-fault-demo`, status Success |
+
+All three runs also show a warning annotation from GitHub that the actions `checkout@v4`, `setup-python@v5` and
+`upload-artifact@v4` target Node.js 20, which is deprecated. It concerns the action versions in the workflow, not the
+tests, and did not affect any result.
+
 The fault was pushed to a separate branch, `ci-fault-demo`, created from `main` at `2b5dea7`. The workflow runs on
 pushes to any branch, so the demonstration uses exactly the same workflow as `main`, but `main` never contained the
 faulty code. After run 3 the branch content is identical to `main` (`git diff 2b5dea7 dbe92e2` is empty).
